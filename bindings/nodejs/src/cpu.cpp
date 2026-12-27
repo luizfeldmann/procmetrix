@@ -34,23 +34,23 @@ static Napi::Value cpu_count_logical(const Napi::CallbackInfo& info)
 template <>
 struct reflection<procmetrix_cpu_times_t>
 {
-    using field = member_field<procmetrix_cpu_times_t, double>;
+    using field_t = member_field<procmetrix_cpu_times_t, double>;
 
     template <typename visitor_type>
     static void accept(visitor_type&& visitor)
     {
-        visitor(field { "user", &procmetrix_cpu_times_t::user });
-        visitor(field { "system", &procmetrix_cpu_times_t::system });
-        visitor(field { "idle", &procmetrix_cpu_times_t::idle });
-        visitor(field { "nice", &procmetrix_cpu_times_t::nice });
-        visitor(field { "iowait", &procmetrix_cpu_times_t::iowait });
-        visitor(field { "irq", &procmetrix_cpu_times_t::irq });
-        visitor(field { "softirq", &procmetrix_cpu_times_t::softirq });
-        visitor(field { "steal", &procmetrix_cpu_times_t::steal });
-        visitor(field { "guest", &procmetrix_cpu_times_t::guest });
-        visitor(field { "guestNice", &procmetrix_cpu_times_t::guest_nice });
-        visitor(field { "interrupt", &procmetrix_cpu_times_t::interrupt });
-        visitor(field { "dpc", &procmetrix_cpu_times_t::dpc });
+        visitor(field_t { "user", &procmetrix_cpu_times_t::user });
+        visitor(field_t { "system", &procmetrix_cpu_times_t::system });
+        visitor(field_t { "idle", &procmetrix_cpu_times_t::idle });
+        visitor(field_t { "nice", &procmetrix_cpu_times_t::nice });
+        visitor(field_t { "iowait", &procmetrix_cpu_times_t::iowait });
+        visitor(field_t { "irq", &procmetrix_cpu_times_t::irq });
+        visitor(field_t { "softirq", &procmetrix_cpu_times_t::softirq });
+        visitor(field_t { "steal", &procmetrix_cpu_times_t::steal });
+        visitor(field_t { "guest", &procmetrix_cpu_times_t::guest });
+        visitor(field_t { "guestNice", &procmetrix_cpu_times_t::guest_nice });
+        visitor(field_t { "interrupt", &procmetrix_cpu_times_t::interrupt });
+        visitor(field_t { "dpc", &procmetrix_cpu_times_t::dpc });
     }
 };
 
@@ -146,14 +146,14 @@ static Napi::Value cpu_utilization_ratio(const Napi::CallbackInfo& info)
 template <>
 struct reflection<procmetrix_cpu_freq_t>
 {
-    using field = member_field<procmetrix_cpu_freq_t, double>;
+    using field_t = member_field<procmetrix_cpu_freq_t, double>;
 
     template <typename visitor_type>
     static void accept(visitor_type&& visitor)
     {
-        visitor(field { "cur", &procmetrix_cpu_freq_t::freq_cur });
-        visitor(field { "min", &procmetrix_cpu_freq_t::freq_min });
-        visitor(field { "max", &procmetrix_cpu_freq_t::freq_max });
+        visitor(field_t { "cur", &procmetrix_cpu_freq_t::freq_cur });
+        visitor(field_t { "min", &procmetrix_cpu_freq_t::freq_min });
+        visitor(field_t { "max", &procmetrix_cpu_freq_t::freq_max });
     }
 };
 

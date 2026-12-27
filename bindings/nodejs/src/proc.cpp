@@ -175,18 +175,18 @@ static Napi::Value get_proc_environ(const Napi::CallbackInfo& info)
 template <>
 struct reflection<procmetrix_proc_memory_info_t>
 {
-    using field = member_field<procmetrix_proc_memory_info_t, uint64_t>;
+    using field_t = member_field<procmetrix_proc_memory_info_t, uint64_t>;
 
     template <typename visitor_type>
     static void accept(visitor_type&& visitor)
     {
-        visitor(field { "rss", &procmetrix_proc_memory_info_t::rss });
-        visitor(field { "vms", &procmetrix_proc_memory_info_t::vms });
-        visitor(field { "shared", &procmetrix_proc_memory_info_t::shared });
-        visitor(field { "text", &procmetrix_proc_memory_info_t::text });
-        visitor(field { "lib", &procmetrix_proc_memory_info_t::lib });
-        visitor(field { "data", &procmetrix_proc_memory_info_t::data });
-        visitor(field { "dirty", &procmetrix_proc_memory_info_t::dirty });
+        visitor(field_t { "rss", &procmetrix_proc_memory_info_t::rss });
+        visitor(field_t { "vms", &procmetrix_proc_memory_info_t::vms });
+        visitor(field_t { "shared", &procmetrix_proc_memory_info_t::shared });
+        visitor(field_t { "text", &procmetrix_proc_memory_info_t::text });
+        visitor(field_t { "lib", &procmetrix_proc_memory_info_t::lib });
+        visitor(field_t { "data", &procmetrix_proc_memory_info_t::data });
+        visitor(field_t { "dirty", &procmetrix_proc_memory_info_t::dirty });
     }
 };
 
@@ -212,17 +212,19 @@ static Napi::Value get_proc_memory_info(const Napi::CallbackInfo& info)
 template <>
 struct reflection<procmetrix_proc_cpu_times_t>
 {
-    using field = member_field<procmetrix_proc_cpu_times_t, double>;
+    using field_t = member_field<procmetrix_proc_cpu_times_t, double>;
 
     template <typename visitor_type>
     static void accept(visitor_type&& visitor)
     {
-        visitor(field { "user", &procmetrix_proc_cpu_times_t::user });
-        visitor(field { "system", &procmetrix_proc_cpu_times_t::system });
-        visitor(field { "children_user",
-                        &procmetrix_proc_cpu_times_t::children_user });
-        visitor(field { "children_system",
-                        &procmetrix_proc_cpu_times_t::children_system });
+        visitor(field_t { "user", &procmetrix_proc_cpu_times_t::user });
+        visitor(field_t { "system", &procmetrix_proc_cpu_times_t::system });
+        visitor(
+            field_t { "children_user",
+                      &procmetrix_proc_cpu_times_t::children_user });
+        visitor(
+            field_t { "children_system",
+                      &procmetrix_proc_cpu_times_t::children_system });
     }
 };
 

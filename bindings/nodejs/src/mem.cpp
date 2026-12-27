@@ -11,25 +11,27 @@
 template <>
 struct reflection<procmetrix_virtual_memory_t>
 {
-    using dbl_field = member_field<procmetrix_virtual_memory_t, double>;
-    using u64_field = member_field<procmetrix_virtual_memory_t, uint64_t>;
+    using dbl_field_t = member_field<procmetrix_virtual_memory_t, double>;
+    using u64_field_t = member_field<procmetrix_virtual_memory_t, uint64_t>;
 
     template <typename visitor_type>
     static void accept(visitor_type&& visitor)
     {
-        visitor(u64_field { "total", &procmetrix_virtual_memory_t::total });
+        visitor(u64_field_t { "total", &procmetrix_virtual_memory_t::total });
         visitor(
-            u64_field { "available", &procmetrix_virtual_memory_t::available });
-        visitor(u64_field { "used", &procmetrix_virtual_memory_t::used });
-        visitor(u64_field { "free", &procmetrix_virtual_memory_t::free });
-        visitor(u64_field { "active", &procmetrix_virtual_memory_t::active });
+            u64_field_t { "available",
+                          &procmetrix_virtual_memory_t::available });
+        visitor(u64_field_t { "used", &procmetrix_virtual_memory_t::used });
+        visitor(u64_field_t { "free", &procmetrix_virtual_memory_t::free });
+        visitor(u64_field_t { "active", &procmetrix_virtual_memory_t::active });
         visitor(
-            u64_field { "inactive", &procmetrix_virtual_memory_t::inactive });
-        visitor(u64_field { "buffers", &procmetrix_virtual_memory_t::buffers });
-        visitor(u64_field { "cached", &procmetrix_virtual_memory_t::cached });
-        visitor(u64_field { "shared", &procmetrix_virtual_memory_t::shared });
-        visitor(u64_field { "slab", &procmetrix_virtual_memory_t::slab });
-        visitor(dbl_field { "ratio", &procmetrix_virtual_memory_t::ratio });
+            u64_field_t { "inactive", &procmetrix_virtual_memory_t::inactive });
+        visitor(
+            u64_field_t { "buffers", &procmetrix_virtual_memory_t::buffers });
+        visitor(u64_field_t { "cached", &procmetrix_virtual_memory_t::cached });
+        visitor(u64_field_t { "shared", &procmetrix_virtual_memory_t::shared });
+        visitor(u64_field_t { "slab", &procmetrix_virtual_memory_t::slab });
+        visitor(dbl_field_t { "ratio", &procmetrix_virtual_memory_t::ratio });
     }
 };
 
@@ -52,18 +54,19 @@ static Napi::Object system_virtual_memory(const Napi::CallbackInfo& info)
 template <>
 struct reflection<procmetrix_swap_memory_t>
 {
-    using dbl_field = member_field<procmetrix_swap_memory_t, double>;
-    using u64_field = member_field<procmetrix_swap_memory_t, uint64_t>;
+    using dbl_field_t = member_field<procmetrix_swap_memory_t, double>;
+    using u64_field_t = member_field<procmetrix_swap_memory_t, uint64_t>;
 
     template <typename visitor_type>
     static void accept(visitor_type&& visitor)
     {
-        visitor(u64_field { "total", &procmetrix_swap_memory_t::total });
-        visitor(u64_field { "used", &procmetrix_swap_memory_t::used });
-        visitor(u64_field { "free", &procmetrix_swap_memory_t::free });
-        visitor(u64_field { "swap_in", &procmetrix_swap_memory_t::swap_in });
-        visitor(u64_field { "swap_out", &procmetrix_swap_memory_t::swap_out });
-        visitor(dbl_field { "ratio", &procmetrix_swap_memory_t::ratio });
+        visitor(u64_field_t { "total", &procmetrix_swap_memory_t::total });
+        visitor(u64_field_t { "used", &procmetrix_swap_memory_t::used });
+        visitor(u64_field_t { "free", &procmetrix_swap_memory_t::free });
+        visitor(u64_field_t { "swap_in", &procmetrix_swap_memory_t::swap_in });
+        visitor(
+            u64_field_t { "swap_out", &procmetrix_swap_memory_t::swap_out });
+        visitor(dbl_field_t { "ratio", &procmetrix_swap_memory_t::ratio });
     }
 };
 
