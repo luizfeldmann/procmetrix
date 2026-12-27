@@ -39,7 +39,7 @@ A lightweight C library for retrieving system metrics such as CPU utilization, f
 
 # Using
 
-To use the C library with [conan](https://docs.conan.io/2/devops/git_requires.html#devops-git-requires):
+To consume the C library with [conan](https://docs.conan.io/2/devops/git_requires.html#devops-git-requires):
 
 ```python
 from conan import ConanFile
@@ -55,6 +55,12 @@ class YourRecipe(ConanFile):
 
 ```sh
 conan install . --build=missing
+```
+
+To consume the Python bindings:
+
+```sh
+pip install git+https://github.com/luizfeldmann/procmetrix.git
 ```
 
 # Building
