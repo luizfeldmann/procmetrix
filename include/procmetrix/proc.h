@@ -68,7 +68,7 @@ extern "C"
     PROCMETRIX_API procmetrix_error_t
     procmetrix_get_proc_cwd(procmetrix_pid_t pid, char* cwd, size_t len);
 
-    //! List of command line argluments for a process
+    //! List of command line arguments for a process
     typedef struct procmetrix_proc_cmdline
     {
         //! Number of arguments

@@ -163,7 +163,7 @@ procmetrix_error_t procmetrix_cpu_times_per_cpu(
         return PROCMETRIX_ERROR_UNKNOWN;
 
     // Allocate one item per each cpu
-    long(*states)[CPUSTATES] = calloc(ncpu, sizeof(*states));
+    long (*states)[CPUSTATES] = calloc(ncpu, sizeof(*states));
     if (NULL == states)
         return PROCMETRIX_ERROR_OUT_OF_MEMORY;
 
