@@ -56,6 +56,29 @@ export interface SystemSwapMemory {
 }
 
 /**
+ * Memory information about a process.
+ */
+export interface ProcessMemoryInfo {
+  rss: number;
+  vms: number;
+  shared: number;
+  text: number;
+  lib: number;
+  data: number;
+  dirty: number;
+}
+
+/**
+ * Accumulated process times, in seconds.
+ */
+export interface ProcessCpuTimes {
+  user: number;
+  system: number;
+  children_user: number;
+  children_system: number;
+}
+
+/**
  * Library for retrieving system and process metrics.
  */
 export interface Procmetrix {
@@ -119,4 +142,72 @@ export interface Procmetrix {
    * Return statistics about system swap memory in bytes.
    */
   system_swap_memory(): SystemSwapMemory;
+
+  /**
+   * Gets the ID of the current process.
+   */
+  get_pid(): number;
+
+  /**
+   * Checks if a process ID exists.
+   */
+  pid_exists(pid: number): boolean;
+
+  /**
+   * Get a list of running PIDs.
+   */
+  list_pids(): number[];
+
+  /**
+   * Gets the PID of the parent process.
+   */
+  get_proc_parent_pid(pid: number): number;
+
+  /**
+   * Gets the process' name.
+   */
+  get_proc_name(pid: number): string;
+
+  /**
+   * Gets the process' executable's full path.
+   */
+  get_proc_exe(pid: number): string;
+
+  /**
+   * Gets the process' current working directory.
+   */
+  get_proc_cwd(pid: number): string;
+
+  /**
+   * List of command line arguments for a process.
+   */
+  get_proc_cmdline(pid: number): string[];
+
+  /**
+   * Gets the process environment variables.
+   */
+  get_proc_environ(pid: number): Record<string, string>;
+
+  /**
+   * Reads the memory information of a process.
+   */
+  get_proc_memory_info(pid: number): ProcessMemoryInfo;
+
+  /**
+   * Reads the process' usage of CPU time.
+   */
+  get_proc_cpu_times(pid: number): ProcessCpuTimes;
+
+  /**
+   * Calculates the difference in CPU times between two measurements.
+   */
+  get_proc_cpu_times_delta(
+    before: ProcessCpuTimes,
+    after: ProcessCpuTimes,
+  ): ProcessCpuTimes;
+
+  /**
+   * Calculates the total sum of CPU time spent by a process.
+   */
+  get_proc_cpu_times_sum(cpu_times: ProcessCpuTimes): number;
 }
