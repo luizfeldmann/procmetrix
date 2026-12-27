@@ -152,12 +152,30 @@ describe("CPU frequencies", () => {
   const freqs_system = procmetrix.cpu_freq_system();
   const freqs_per_cpu = procmetrix.cpu_freqs();
 
-  it("totals match average", () => {
+  it("averages per-CPU frequencies", () => {
+    // Calculate the avarage using procmetrix
     const freqs_average = procmetrix.cpu_freqs_average(freqs_per_cpu);
 
-    expect(freqs_average.cur).toBeCloseTo(freqs_system.cur);
-    expect(freqs_average.min).toBeCloseTo(freqs_system.min);
-    expect(freqs_average.max).toBeCloseTo(freqs_system.max);
+    // Calculate the average manually
+    const freqs_sum = freqs_per_cpu.reduce(
+      (sum, freq) => {
+        sum.cur += freq.cur;
+        sum.min += freq.min;
+        sum.max += freq.max;
+        return sum;
+      },
+      { cur: 0, min: 0, max: 0 },
+    );
+    const freqs_expected = {
+      cur: freqs_sum.cur / freqs_per_cpu.length,
+      min: freqs_sum.min / freqs_per_cpu.length,
+      max: freqs_sum.max / freqs_per_cpu.length,
+    };
+
+    // Compare
+    expect(freqs_average.cur).toBeCloseTo(freqs_expected.cur);
+    expect(freqs_average.min).toBeCloseTo(freqs_expected.min);
+    expect(freqs_average.max).toBeCloseTo(freqs_expected.max);
   });
 
   function check_freq(freq: CpuFreq) {
