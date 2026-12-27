@@ -1,4 +1,4 @@
-import { describe, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import si from "systeminformation";
 import procmetrix from "@/index";
 import { approx, isLinux, isWindows } from "./helpers";
@@ -16,7 +16,11 @@ describe("System Virtual Memory", () => {
       approx("cached", vmem.cached, simem.cached + simem.reclaimable);
       approx("slab", vmem.slab, simem.slab);
     } else if (isWindows) {
-      // TODO
+      approx("total", vmem.total, simem.total);
+
+      // systeminformation uses os.freemem() for Windows memory metrics.
+      expect(vmem.free).toBe(vmem.available);
+      expect(vmem.used).toBe(vmem.total - vmem.available);
     }
   });
 });
@@ -31,7 +35,9 @@ describe("System Swap Memory", () => {
       approx("free", swapmem.free, simem.swapfree);
       approx("used", swapmem.used, simem.swapused);
     } else if (isWindows) {
-      // TODO
+      approx("total", swapmem.total, simem.swaptotal);
+      approx("free", swapmem.free, simem.swapfree);
+      approx("used", swapmem.used, simem.swapused);
     }
   });
 });
