@@ -37,6 +37,26 @@ A lightweight C library for retrieving system metrics such as CPU utilization, f
 - **Testing requirements**
   - GTest
 
+# Using
+
+To use the C library with [conan](https://docs.conan.io/2/devops/git_requires.html#devops-git-requires):
+
+```python
+from conan import ConanFile
+
+
+class YourRecipe(ConanFile):
+    settings = "os", "compiler", "build_type", "arch"
+    generators = "CMakeToolchain", "CMakeDeps"
+
+    def requirements(self):
+        self.requires("procmetrix/1.0.0", git="luizfeldmann/procmetrix")
+```
+
+```sh
+conan install . --build=missing
+```
+
 # Building
 
 Build the _C_ library using [conan](https://conan.io/):
