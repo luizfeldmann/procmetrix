@@ -161,6 +161,9 @@ static Napi::Value get_proc_environ(const Napi::CallbackInfo& info)
     for (size_t i = 0; i < envir.count; ++i)
     {
         procmetrix_proc_environ_var_t const& entry = envir.vars[i];
+        if (NULL == entry.name || NULL == entry.value)
+            continue;
+
         record.Set(entry.name, Napi::String::From(env, entry.value));
     }
 
